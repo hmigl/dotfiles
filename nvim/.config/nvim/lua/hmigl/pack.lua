@@ -9,7 +9,11 @@ vim.pack.add {
     },
     {
         src = "https://github.com/nvim-treesitter/nvim-treesitter",
-        version = "master",
+        version = "main",
+    },
+    {
+        src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
+        version = "main",
     },
     {
         src = "https://github.com/rose-pine/neovim",
