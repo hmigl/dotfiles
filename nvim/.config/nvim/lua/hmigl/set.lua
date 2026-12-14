@@ -31,3 +31,12 @@ vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
 })
 
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣', eol = '↴' }
+
+vim.opt.list = true
+
+vim.api.nvim_create_autocmd('TextYankPost', {
+    group = vim.api.nvim_create_augroup('YankHighlight', { clear = true }),
+    callback = function()
+        vim.hl.on_yank()
+    end,
+})
