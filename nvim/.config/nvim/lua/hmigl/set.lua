@@ -25,19 +25,9 @@ vim.opt.undodir = os.getenv("HOME") .. "/.local/share/nvim/undodir"
 vim.opt.ls = 3
 vim.opt.wbr = "%=%m %f"
 
-local highlight_group = vim.api.nvim_create_augroup('YankHighlight', { clear = true })
-vim.api.nvim_create_autocmd('TextYankPost', {
-    callback = function()
-        vim.highlight.on_yank()
-    end,
-    group = highlight_group,
-    pattern = '*',
-})
-
 vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
     pattern = '*.h',
     command = 'setfiletype c',
 })
 
-vim.opt.list = true
-vim.opt.listchars:append "eol:↴"
+vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣', eol = '↴' }

@@ -5,56 +5,52 @@ local on_attach = function(_, bufnr)
     vim.keymap.set("n", ",,", vim.lsp.buf.hover, opts)
     vim.keymap.set("n", "<leader>vws", vim.lsp.buf.workspace_symbol, opts)
     vim.keymap.set("n", "<leader>vd", vim.diagnostic.open_float, opts)
-    vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
-    vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
+    vim.keymap.set("n", "]d", function()
+        vim.diagnostic.jump({ count = 1 })
+    end, opts)
+    vim.keymap.set("n", "[d", function()
+        vim.diagnostic.jump({ count = -1 })
+    end, opts)
     vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
-    -- vim.keymap.set("n", "<leader>rr", require('telescope.builtin').lsp_references, opts)
     vim.keymap.set("n", "<leader>rr", vim.lsp.buf.references, opts)
     vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
-    vim.keymap.set("n", "<leader>lf", vim.lsp.buf.format, opts)
-    -- vim.keymap.set("i", "<C-h>", vim.lsp.buf.signature_help(), opts)
+    vim.keymap.set("n", "<leader>lf", function()
+        vim.lsp.buf.format()
+    end, opts)
 end
 
-require('mason').setup()
-require('mason-lspconfig').setup()
+require("mason").setup()
 
 local servers = {
     clangd = {},
-    gopls = {},
     pyright = {},
 
     lua_ls = {
-        Lua = {
-            workspace = { checkThirdParty = false },
-            telemetry = { enable = false },
-            -- NOTE: toggle below to ignore Lua_LS's noisy `missing-fields` warnings
-            -- diagnostics = { disable = { 'missing-fields' } },
+        settings = {
+            Lua = {
+                workspace = {
+                    checkThirdParty = false,
+                },
+                telemetry = {
+                    enable = false,
+                },
+            },
         },
     },
 }
 
-
--- Setup neovim lua configuration
-require('neodev').setup()
-
--- nvim-cmp supports additional completion capabilities, so broadcast that to servers
 local capabilities = vim.lsp.protocol.make_client_capabilities()
-capabilities = require('cmp_nvim_lsp').default_capabilities(capabilities)
+capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
 
--- Ensure the servers above are installed
-local mason_lspconfig = require 'mason-lspconfig'
-
-mason_lspconfig.setup {
+require("mason-lspconfig").setup({
     ensure_installed = vim.tbl_keys(servers),
-}
+})
 
-mason_lspconfig.setup_handlers {
-    function(server_name)
-        require('lspconfig')[server_name].setup {
-            capabilities = capabilities,
-            on_attach = on_attach,
-            settings = servers[server_name],
-            filetypes = (servers[server_name] or {}).filetypes,
-        }
-    end,
-}
+for server_name, config in pairs(servers) do
+    vim.lsp.config(server_name, vim.tbl_extend("force", config, {
+        capabilities = capabilities,
+        on_attach = on_attach,
+    }))
+
+    vim.lsp.enable(server_name)
+end
