@@ -20,24 +20,30 @@ vim.opt.cursorline = true
 
 vim.opt.swapfile = false
 vim.opt.undofile = true
-vim.opt.undodir = os.getenv("HOME") .. "/.local/share/nvim/undodir"
+local undodir = vim.fn.stdpath("data") .. "/undodir"
+vim.fn.mkdir(undodir, "p")
+vim.opt.undodir = undodir
 
 vim.opt.ls = 3
 vim.opt.wbr = "%=%m %f"
-
-local highlight_group = vim.api.nvim_create_augroup('YankHighlight', { clear = true })
-vim.api.nvim_create_autocmd('TextYankPost', {
-    callback = function()
-        vim.highlight.on_yank()
-    end,
-    group = highlight_group,
-    pattern = '*',
-})
 
 vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
     pattern = '*.h',
     command = 'setfiletype c',
 })
 
+vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣', eol = '↴' }
+
 vim.opt.list = true
-vim.opt.listchars:append "eol:↴"
+
+vim.api.nvim_create_autocmd('TextYankPost', {
+    group = vim.api.nvim_create_augroup('YankHighlight', { clear = true }),
+    callback = function()
+        vim.hl.on_yank()
+    end,
+})
+
+vim.diagnostic.config({
+    virtual_text = true,
+    severity_sort = true,
+})

@@ -1,3 +1,3 @@
-require("hmigl.mapping")
+require("hmigl.mappings")
 require("hmigl.set")
-require("hmigl.lazy")
+require("hmigl.pack")

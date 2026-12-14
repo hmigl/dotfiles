@@ -1,77 +1,55 @@
--- Defer Treesitter setup after first render to improve startup time of 'nvim {filename}'
-vim.defer_fn(function()
-    require 'nvim-treesitter.configs'.setup {
-        ensure_installed = { "c", "cpp", "lua", "make", "sql", "gitcommit", "dockerfile", "python", "bash" },
+-- nvim-treesitter (main branch): only manages parsers; highlighting is native.
+local parsers = { "c", "cpp", "lua", "make", "sql", "gitcommit", "dockerfile", "python", "bash" }
+require("nvim-treesitter").install(parsers)
 
-        -- Automatically install missing parsers when entering buffer
-        -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-        auto_install = false,
+vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("UserTreesitter", { clear = true }),
+    callback = function(ev)
+        -- silently skip filetypes without an installed parser
+        pcall(vim.treesitter.start, ev.buf)
+    end,
+})
 
-        highlight = {
-            -- `false` will disable the whole extension
-            enable = true,
+-- Textobjects
+require("nvim-treesitter-textobjects").setup({
+    select = { lookahead = true },
+    move = { set_jumps = true },
+})
 
-            -- Setting this to true will run `:h syntax` and tree-sitter at the same time.
-            -- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
-            -- Using this option may slow down your editor, and you may see some duplicate highlights.
-            -- Instead of true it can also be a list of languages
-            additional_vim_regex_highlighting = false,
-        },
-        incremental_selection = {
-            enable = true,
-            keymaps = {
-                init_selection = '<c-space>',
-                node_incremental = '<c-space>',
-                scope_incremental = '<c-s>',
-                node_decremental = '<c-backspace>',
-            },
-        },
-        textobjects = {
-            select = {
-                enable = true,
-                lookahead = true, -- Automatically jump forward to textobj, similar to targets.vim
-                keymaps = {
-                    -- You can use the capture groups defined in textobjects.scm
-                    ['aa'] = '@parameter.outer',
-                    ['ia'] = '@parameter.inner',
-                    ['af'] = '@function.outer',
-                    ['if'] = '@function.inner',
-                    ['ac'] = '@class.outer',
-                    ['ic'] = '@class.inner',
-                },
-            },
-            move = {
-                enable = true,
-                set_jumps = true, -- whether to set jumps in the jumplist
-                goto_next_start = {
-                    [']m'] = '@function.outer',
-                    [']]'] = '@class.outer',
-                },
-                goto_next_end = {
-                    [']M'] = '@function.outer',
-                    [']['] = '@class.outer',
-                },
-                goto_previous_start = {
-                    ['[m'] = '@function.outer',
-                    ['[['] = '@class.outer',
-                },
-                goto_previous_end = {
-                    ['[M'] = '@function.outer',
-                    ['[]'] = '@class.outer',
-                },
-            },
-            swap = {
-                enable = true,
-                swap_next = {
-                    ['<leader>a'] = '@parameter.inner',
-                },
-                swap_previous = {
-                    ['<leader>A'] = '@parameter.inner',
-                },
-            },
-        },
-        rainbow = {
-            enable = true,
-        },
-    }
-end, 0)
+local select = require("nvim-treesitter-textobjects.select")
+local move = require("nvim-treesitter-textobjects.move")
+local swap = require("nvim-treesitter-textobjects.swap")
+
+for lhs, query in pairs({
+    aa = "@parameter.outer",
+    ia = "@parameter.inner",
+    af = "@function.outer",
+    ["if"] = "@function.inner",
+    ac = "@class.outer",
+    ic = "@class.inner",
+}) do
+    vim.keymap.set({ "x", "o" }, lhs, function()
+        select.select_textobject(query, "textobjects")
+    end)
+end
+
+local moves = {
+    { move.goto_next_start, { ["]m"] = "@function.outer", ["]]"] = "@class.outer" } },
+    { move.goto_next_end, { ["]M"] = "@function.outer", ["]["] = "@class.outer" } },
+    { move.goto_previous_start, { ["[m"] = "@function.outer", ["[["] = "@class.outer" } },
+    { move.goto_previous_end, { ["[M"] = "@function.outer", ["[]"] = "@class.outer" } },
+}
+for _, m in ipairs(moves) do
+    for lhs, query in pairs(m[2]) do
+        vim.keymap.set({ "n", "x", "o" }, lhs, function()
+            m[1](query, "textobjects")
+        end)
+    end
+end
+
+vim.keymap.set("n", "<leader>a", function()
+    swap.swap_next("@parameter.inner")
+end, { desc = "Swap parameter with next" })
+vim.keymap.set("n", "<leader>A", function()
+    swap.swap_previous("@parameter.inner")
+end, { desc = "Swap parameter with previous" })
