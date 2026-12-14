@@ -20,7 +20,9 @@ vim.opt.cursorline = true
 
 vim.opt.swapfile = false
 vim.opt.undofile = true
-vim.opt.undodir = os.getenv("HOME") .. "/.local/share/nvim/undodir"
+local undodir = vim.fn.stdpath("data") .. "/undodir"
+vim.fn.mkdir(undodir, "p")
+vim.opt.undodir = undodir
 
 vim.opt.ls = 3
 vim.opt.wbr = "%=%m %f"
