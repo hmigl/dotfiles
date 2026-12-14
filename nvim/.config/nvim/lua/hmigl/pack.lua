@@ -20,13 +20,7 @@ vim.pack.add {
         name = "rose-pine",
     },
 
-    { src = "https://github.com/nvim-telescope/telescope.nvim" },
-
-    {
-      src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
-      build = "make",
-    },
-
+    { src = "https://github.com/ibhagwan/fzf-lua" },
 
     { src = "https://github.com/stevearc/conform.nvim" },
     { src = "https://github.com/mfussenegger/nvim-lint" },
