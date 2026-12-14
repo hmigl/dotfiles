@@ -21,6 +21,10 @@ vim.pack.add {
     },
 
     { src = "https://github.com/ibhagwan/fzf-lua" },
+    {
+        src = "https://github.com/folke/which-key.nvim",
+        version = vim.version.range("3.*"),
+    },
 
     { src = "https://github.com/stevearc/conform.nvim" },
     { src = "https://github.com/mfussenegger/nvim-lint" },
