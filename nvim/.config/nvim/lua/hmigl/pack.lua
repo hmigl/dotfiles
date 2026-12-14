@@ -43,6 +43,5 @@ vim.pack.add {
 
 
 require('mason').setup()
-require('mason-lspconfig').setup()
 
 require("rose-pine").setup()

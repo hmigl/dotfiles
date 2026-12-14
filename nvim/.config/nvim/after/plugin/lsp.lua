@@ -19,8 +19,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end,
 })
 
-require("mason").setup()
-
 local servers = {
     clangd = {},
     pyright = {},
@@ -43,6 +41,7 @@ local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 require("mason-lspconfig").setup({
     ensure_installed = vim.tbl_keys(servers),
+    automatic_enable = false, -- servers are enabled explicitly below
 })
 
 for server_name, config in pairs(servers) do
