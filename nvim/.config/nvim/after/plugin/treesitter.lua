@@ -49,7 +49,7 @@ end
 
 vim.keymap.set("n", "<leader>a", function()
     swap.swap_next("@parameter.inner")
-end)
+end, { desc = "Swap parameter with next" })
 vim.keymap.set("n", "<leader>A", function()
     swap.swap_previous("@parameter.inner")
-end)
+end, { desc = "Swap parameter with previous" })
