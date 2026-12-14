@@ -19,7 +19,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.keymap.set("n", "<leader>lf", function()
             vim.lsp.buf.format()
         end, opts)
-        end,
+    end,
 })
 
 require("mason").setup()
@@ -42,8 +42,7 @@ local servers = {
     },
 }
 
-local capabilities = vim.lsp.protocol.make_client_capabilities()
-capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
+local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 require("mason-lspconfig").setup({
     ensure_installed = vim.tbl_keys(servers),
