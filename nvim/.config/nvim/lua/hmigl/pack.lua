@@ -24,7 +24,8 @@ vim.pack.add {
     },
 
 
-    { src = "https://github.com/nvimtools/none-ls.nvim" },
+    { src = "https://github.com/stevearc/conform.nvim" },
+    { src = "https://github.com/mfussenegger/nvim-lint" },
 
     { src = "https://github.com/windwp/nvim-autopairs" },
 
