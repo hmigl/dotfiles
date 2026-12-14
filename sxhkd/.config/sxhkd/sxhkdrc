@@ -16,7 +16,7 @@ super + shift + s
 	pavucontrol
 
 super + r
-	$TERMINAL -e lf
+	$TERMINAL -e yazi
 
 super + g
 	$TERMINAL -e htop

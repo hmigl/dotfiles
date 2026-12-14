@@ -1,0 +1,76 @@
+# Bindings carried over from the old lfrc. Anything not listed keeps the
+# yazi default (hjkl, gg/G, space, y/p, /, n/N, ...).
+
+[[mgr.prepend_keymap]]
+on   = "<C-n>"
+run  = "create"
+desc = "Create file (end with / for a directory)"
+
+# Rename, same cursor positions as lf: A end, I start, i before extension,
+# c empty name. `a` stays yazi's create.
+[[mgr.prepend_keymap]]
+on   = "A"
+run  = "rename --cursor=end"
+desc = "Rename, cursor at the end"
+
+[[mgr.prepend_keymap]]
+on   = "I"
+run  = "rename --cursor=start"
+desc = "Rename, cursor at the start"
+
+[[mgr.prepend_keymap]]
+on   = "i"
+run  = "rename --cursor=before_ext"
+desc = "Rename, cursor before the extension"
+
+[[mgr.prepend_keymap]]
+on   = "c"
+run  = "rename --empty=all"
+desc = "Rename with an empty name"
+
+# lf: d cuts, D deletes (with confirmation).
+[[mgr.prepend_keymap]]
+on   = "d"
+run  = "yank --cut"
+desc = "Cut selected files"
+
+[[mgr.prepend_keymap]]
+on   = "D"
+run  = "remove --permanently"
+desc = "Delete permanently"
+
+[[mgr.prepend_keymap]]
+on   = "E"
+run  = '''shell 'for f in "$@"; do bsdtar -xvf "$f"; done' --block'''
+desc = "Extract archive(s) here"
+
+[[mgr.prepend_keymap]]
+on   = "V"
+run  = "shell 'nvim ' --block --interactive"
+desc = "Run nvim with arguments"
+
+[[mgr.prepend_keymap]]
+on   = "R"
+run  = "refresh"
+desc = "Reload"
+
+# lf: <enter> opens the shell prompt, `l` opens the file.
+[[mgr.prepend_keymap]]
+on   = "<Enter>"
+run  = "shell --interactive --block"
+desc = "Run a shell command"
+
+[[mgr.prepend_keymap]]
+on   = "W"
+run  = 'shell "$TERMINAL" --orphan'
+desc = "Open a terminal here"
+
+[[mgr.prepend_keymap]]
+on   = "C"
+run  = "unyank"
+desc = "Clear the copy/cut buffer"
+
+[[mgr.prepend_keymap]]
+on   = "u"
+run  = "escape --select"
+desc = "Unselect all"
