@@ -8,19 +8,23 @@ sort_sensitive = false
 show_hidden = false
 
 # Same dispatch as the old lf `open` command:
-# text -> $EDITOR, audio -> mpv, video -> detached mpv, anything else -> $OPENER.
+# text -> $EDITOR, audio -> mpv, video -> detached mpv, pdf -> zathura,
+# anything else -> $OPENER.
 [opener]
 edit = [
-  { run = '${EDITOR:-nvim} "$@"', block = true, desc = "$EDITOR", for = "unix" },
+  { run = '${EDITOR:-nvim} %s', block = true, desc = "$EDITOR", for = "unix" },
 ]
 audio = [
-  { run = 'mpv "$@"', block = true, desc = "mpv", for = "unix" },
+  { run = 'mpv %s', block = true, desc = "mpv", for = "unix" },
 ]
 video = [
-  { run = 'mpv --quiet "$@"', orphan = true, desc = "mpv", for = "unix" },
+  { run = 'mpv --quiet %s', orphan = true, desc = "mpv", for = "unix" },
+]
+pdf = [
+  { run = 'for f in %s; do zathura "$f" & done', orphan = true, desc = "zathura", for = "unix" },
 ]
 open = [
-  { run = '${OPENER:-xdg-open} "$@"', orphan = true, desc = "$OPENER", for = "unix" },
+  { run = '${OPENER:-xdg-open} %s1', orphan = true, desc = "$OPENER", for = "unix" },
 ]
 
 [open]
@@ -28,5 +32,6 @@ prepend_rules = [
   { mime = "text/*", use = "edit" },
   { mime = "audio/*", use = "audio" },
   { mime = "video/*", use = "video" },
+  { mime = "application/pdf", use = "pdf" },
   { url = "*", use = "open" },
 ]
