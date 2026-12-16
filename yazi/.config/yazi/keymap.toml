@@ -41,7 +41,7 @@ desc = "Delete permanently"
 
 [[mgr.prepend_keymap]]
 on   = "E"
-run  = '''shell 'for f in "$@"; do bsdtar -xvf "$f"; done' --block'''
+run  = '''shell 'for f in %s; do bsdtar -xvf "$f"; done' --block'''
 desc = "Extract archive(s) here"
 
 [[mgr.prepend_keymap]]
@@ -54,7 +54,12 @@ on   = "R"
 run  = "refresh"
 desc = "Reload"
 
-# lf: <enter> opens the shell prompt, `l` opens the file.
+# lf: `l` enters a directory or opens a file, <enter> opens the shell prompt.
+[[mgr.prepend_keymap]]
+on   = "l"
+run  = "plugin smart-enter"
+desc = "Enter the directory or open the file"
+
 [[mgr.prepend_keymap]]
 on   = "<Enter>"
 run  = "shell --interactive --block"
@@ -62,7 +67,7 @@ desc = "Run a shell command"
 
 [[mgr.prepend_keymap]]
 on   = "W"
-run  = 'shell "$TERMINAL" --orphan'
+run  = 'shell "${TERMINAL:-alacritty}" --orphan'
 desc = "Open a terminal here"
 
 [[mgr.prepend_keymap]]
